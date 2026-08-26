@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Bestie ♡</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    background:
+        linear-gradient(135deg, #ffe9f3, #eee6ff, #fff4f8);
+
+    color: #4c394d;
+
+    overflow-x: hidden;
+}
+
+
+/* GENERAL */
+
+.page {
+    display: none;
+
+    width: 90%;
+    max-width: 800px;
+
+    margin: auto;
+
+    text-align: center;
+
+    padding: 60px 20px;
+}
+
+.page.active {
+    display: block;
+}
+
+h1 {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+h2 {
+    font-size: 30px;
+}
+
+p {
+    line-height: 1.7;
+}
+
+
+/* HEARTS */
+
+.floating-heart {
+    position: fixed;
+
+    font-size: 20px;
+
+    animation: float 5s linear infinite;
+
+    opacity: 0.5;
+
+    pointer-events: none;
+}
+
+@keyframes float {
+
+    0% {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+
+}
+
+
+/* FIRST PAGE */
+
+.question {
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    flex-direction: column;
+}
+
+.question h1 {
+    font-size: 48px;
+}
+
+.question p {
+    font-size: 20px;
+}
+
+.buttons {
+    margin-top: 25px;
+}
+
+button {
+    border: none;
+
+    border-radius: 30px;
+
+    padding: 14px 30px;
+
+    margin: 8px;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    background: #705473;
+
+    color: white;
+
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.no {
+    background: white;
+
+    color: #705473;
+
+    border: 1px solid #d9c7da;
+}
+
+
+/* CARDS */
+
+.card {
+    background: rgba(255,255,255,0.82);
+
+    padding: 28px;
+
+    margin: 25px 0;
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 12px 30px rgba(70,40,80,0.12);
+
+    backdrop-filter: blur(8px);
+}
+
+
+/* GIFTS */
+
+.gifts {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(180px, 1fr));
+
+    gap: 20px;
+
+    margin-top: 30px;
+}
+
+.gift {
+    background: white;
+
+    border-radius: 22px;
+
+    padding: 30px 15px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 20px rgba(70,40,80,0.1);
+
+    transition: 0.2s;
+}
+
+.gift:hover {
+    transform: translateY(-6px);
+}
+
+.gift-icon {
+    font-size: 45px;
+}
+
+.gift-message {
+    display: none;
+
+    margin-top: 15px;
+
+    font-size: 15px;
+
+    line-height: 1.5;
+}
+
+
+/* INPUTS */
+
+textarea {
+    width: 100%;
+
+    min-height: 120px;
+
+    resize: vertical;
+
+    border: 1px solid #dfcde0;
+
+    border-radius: 17px;
+
+    padding: 15px;
+
+    font-family: Georgia, serif;
+
+    font-size: 16px;
+
+    background: #fffafd;
+
+    color: #4c394d;
+
+    outline: none;
+}
+
+textarea:focus {
+    border-color: #b896ba;
+}
+
+
+/* TIMELINE */
+
+.timeline {
+    text-align: left;
+
+    margin-top: 25px;
+}
+
+.timeline-item {
+    background: white;
+
+    padding: 20px;
+
+    margin: 15px 0;
+
+    border-radius: 18px;
+
+    border-left: 5px solid #b795ba;
+}
+
+
+/* PHOTOS */
+
+input[type="file"] {
+    display: none;
+}
+
+.upload {
+    display: inline-block;
+
+    padding: 13px 24px;
+
+    border-radius: 30px;
+
+    background: #705473;
+
+    color: white;
+
+    cursor: pointer;
+
+    margin: 15px;
+}
+
+.gallery {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(150px, 1fr));
+
+    gap: 15px;
+
+    margin-top: 20px;
+}
+
+.gallery img {
+    width: 100%;
+
+    height: 170px;
+
+    object-fit: cover;
+
+    border-radius: 18px;
+}
+
+
+/* NAVIGATION */
+
+.next {
+    margin-top: 25px;
+}
+
+
+/* FOOTER */
+
+footer {
+    padding: 35px;
+
+    text-align: center;
+
+    opacity: 0.6;
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- FLOATING HEARTS -->
+
+<div class="floating-heart" style="left:10%;">♡</div>
+<div class="floating-heart" style="left:30%;animation-delay:1s;">♡</div>
+<div class="floating-heart" style="left:55%;animation-delay:2s;">♡</div>
+<div class="floating-heart" style="left:80%;animation-delay:3s;">♡</div>
+
+
+
+<!-- PAGE 1 -->
+
+<section id="page1" class="page active question">
+
+    <div>✦ ♡ ✦</div>
+
+    <h1>
+        Open me, will you?
+    </h1>
+
+    <p>
+        I made something for you...
+    </p>
+
+    <div class="buttons">
+
+        <button onclick="yesClicked()">
+            YES ♡
+        </button>
+
+        <button
+            class="no"
+            onclick="noClicked()"
+        >
+            NO
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- PAGE 2 -->
+
+<section id="page2" class="page">
+
+    <h1>
+        I LOVE YOUUU ♡
+    </h1>
+
+    <div class="card">
+
+        <p>
+            You actually said yes?!
+            I knew you couldn't resist 😭💗
+        </p>
+
+        <p>
+            Welcome to our tiny little corner
+            of the internet.
+        </p>
+
+    </div>
+
+    <button
+        class="next"
+        onclick="showPage(3)"
+    >
+        Continue ✦
+    </button>
+
+</section>
+
+
+
+<!-- PAGE 3 -->
+
+<section id="page3" class="page">
+
+    <h1>
+        🎁 Little Gifts For You
+    </h1>
+
+    <p>
+        Click each one...
+    </p>
+
+
+    <div class="gifts">
+
+
+        <div
+            class="gift"
+            onclick="openGift(1)"
+        >
+
+            <div class="gift-icon">
+                💌
+            </div>
+
+            <b>
+                Gift #1
+            </b>
+
+            <div
+                id="gift1"
+                class="gift-message"
+            >
+                You are one of my favorite
+                people in this entire world. ♡
+            </div>
+
+        </div>
+
+
+
+        <div
+            class="gift"
+            onclick="openGift(2)"
+        >
+
+            <div class="gift-icon">
+                🌷
+            </div>
+
+            <b>
+                Gift #2
+            </b>
+
+            <div
+                id="gift2"
+                class="gift-message"
+            >
+                I hope life gives you
+                everything you've ever wished for.
+            </div>
+
+        </div>
+
+
+
+        <div
+            class="gift"
+            onclick="openGift(3)"
+        >
+
+            <div class="gift-icon">
+                🧸
+            </div>
+
+            <b>
+                Gift #3
+            </b>
+
+            <div
+                id="gift3"
+                class="gift-message"
+            >
+                Official reminder:
+                you are stuck with me. ♡
+            </div>
+
+        </div>
+
+
+
+        <div
+            class="gift"
+            onclick="openGift(4)"
+        >
+
+            <div class="gift-icon">
+                ⭐
+            </div>
+
+            <b>
+                Gift #4
+            </b>
+
+            <div
+                id="gift4"
+                class="gift-message"
+            >
+                One day we'll look back at
+                all of this and laugh.
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <button
+        class="next"
+        onclick="showPage(4)"
+    >
+        Now let's remember us →
+    </button>
+
+</section>
+
+
+
+<!-- PAGE 4 -->
+
+<section id="page4" class="page">
+
+    <h1>
+        ♡ Our Little Moments
+    </h1>
+
+
+    <div class="card">
+
+        <h2>
+            🌟 Our Best Moment
+        </h2>
+
+        <textarea
+            id="bestMoment"
+            placeholder="Write about the moment you never want to forget..."
+        ></textarea>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>
+            ✧ My Favorite Memory
+        </h2>
+
+        <textarea
+            id="memory"
+            placeholder="A memory that instantly makes you smile..."
+        ></textarea>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>
+            ♡ Things I Love About You
+        </h2>
+
+        <textarea
+            id="things"
+            placeholder="Write anything you love or appreciate..."
+        ></textarea>
+
+    </div>
+
+
+    <button
+        onclick="showPage(5)"
+    >
+        Our Journey →
+    </button>
+
+</section>
+
+
+
+<!-- PAGE 5 -->
+
+<section id="page5" class="page">
+
+    <h1>
+        🗺️ Our Little Journey
+    </h1>
+
+    <p>
+        Every friendship has its little chapters.
+        This is ours.
+    </p>
+
+
+    <div class="card">
+
+        <textarea
+            id="journey"
+            placeholder="Chapter 1...
+Chapter 2...
+Chapter 3...
+
+Write your journey together here..."
+        ></textarea>
+
+    </div>
+
+
+    <button
+        onclick="showPage(6)"
+    >
+        Add Our Photos 📸
+    </button>
+
+</section>
+
+
+
+<!-- PAGE 6 -->
+
+<section id="page6" class="page">
+
+    <h1>
+        📸 Our Photo Album
+    </h1>
+
+    <div class="card">
+
+        <p>
+            Add the pictures that tell our story.
+        </p>
+
+
+        <label
+            for="photoInput"
+            class="upload"
+        >
+            + Add Photos
+        </label>
+
+
+        <input
+            type="file"
+            id="photoInput"
+            accept="image/*"
+            multiple
+        >
+
+
+        <div
+            class="gallery"
+            id="gallery"
+        ></div>
+
+    </div>
+
+
+    <button
+        onclick="showPage(7)"
+    >
+        One More Thing... 💌
+    </button>
+
+</section>
+
+
+
+<!-- PAGE 7 -->
+
+<section id="page7" class="page">
+
+    <h1>
+        🎂 My Birthday Wishes For You
+    </h1>
+
+
+    <div class="card">
+
+        <textarea
+            id="birthday"
+            placeholder="Dear bestie...
+
+On your birthday, I wish you...
+
+I hope you...
+
+May this year bring you...
+
+Love,
+________"
+        ></textarea>
+
+    </div>
+
+
+    <button
+        onclick="showPage(8)"
+    >
+        Continue ♡
+    </button>
+
+</section>
+
+
+
+<!-- PAGE 8 -->
+
+<section id="page8" class="page">
+
+    <h1>
+        💌 Things I've Never Said
+    </h1>
+
+
+    <div class="card">
+
+        <textarea
+            id="unsaid"
+            placeholder="Write the things you've always wanted to say..."
+        ></textarea>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>
+            🌷 My Wishes For You
+        </h2>
+
+        <textarea
+            id="wishes"
+            placeholder="Everything you wish for your best friend..."
+        ></textarea>
+
+    </div>
+
+
+    <button
+        onclick="showPage(9)"
+    >
+        Final Page ✦
+    </button>
+
+</section>
+
+
+
+<!-- PAGE 9 -->
+
+<section id="page9" class="page">
+
+    <h1>
+        ♡ Until We Are Old
+    </h1>
+
+
+    <div class="card">
+
+        <p>
+            No matter how much life changes,
+            I hope this little corner always
+            reminds us of these moments.
+        </p>
+
+
+        <textarea
+            id="letter"
+            placeholder="Write your final message here..."
+        ></textarea>
+
+    </div>
+
+
+    <button
+        onclick="saveEverything()"
+    >
+        Save Our Memories ♡
+    </button>
+
+
+    <p id="savedMessage"></p>
+
+</section>
+
+
+
+<footer>
+    Made with ♡ for a friendship worth remembering.
+</footer>
+
+
+
+<script>
+
+
+/* PAGE NAVIGATION */
+
+function showPage(number) {
+
+    document
+        .querySelectorAll(".page")
+        .forEach(function(page) {
+
+            page.classList.remove("active");
+
+        });
+
+
+    document
+        .getElementById("page" + number)
+        .classList.add("active");
+
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* YES */
+
+function yesClicked() {
+
+    showPage(2);
+
+}
+
+
+/* NO */
+
+function noClicked() {
+
+    alert(
+        "HOW DARE YOU HUH?? 😭😭\n\nTry again."
+    );
+
+}
+
+
+/* GIFTS */
+
+function openGift(number) {
+
+    const gift =
+        document.getElementById(
+            "gift" + number
+        );
+
+
+    if (
+        gift.style.display === "block"
+    ) {
+
+        gift.style.display = "none";
+
+    } else {
+
+        gift.style.display = "block";
+
+    }
+
+}
+
+
+/* TEXT FIELDS */
+
+const fields = [
+
+    "bestMoment",
+    "memory",
+    "things",
+    "journey",
+    "birthday",
+    "unsaid",
+    "wishes",
+    "letter"
+
+];
+
+
+/* LOAD SAVED TEXT */
+
+window.onload = function() {
+
+    fields.forEach(function(field) {
+
+        const saved =
+            localStorage.getItem(
+                "bestie-site-" + field
+            );
+
+
+        if (saved !== null) {
+
+            document
+                .getElementById(field)
+                .value = saved;
+
+        }
+
+    });
+
+
+    loadPhotos();
+
+};
+
+
+/* SAVE */
+
+function saveEverything() {
+
+    fields.forEach(function(field) {
+
+        const value =
+            document
+                .getElementById(field)
+                .value;
+
+
+        localStorage.setItem(
+            "bestie-site-" + field,
+            value
+        );
+
+    });
+
+
+    document
+        .getElementById("savedMessage")
+        .innerText =
+        "Everything is saved on this device ♡";
+
+}
+
+
+/* PHOTO UPLOAD */
+
+document
+    .getElementById("photoInput")
+    .addEventListener(
+        "change",
+        function(event) {
+
+            const files =
+                event.target.files;
+
+
+            for (
+                let i = 0;
+                i < files.length;
+                i++
+            ) {
+
+                const reader =
+                    new FileReader();
+
+
+                reader.onload =
+                    function(e) {
+
+                        const photos =
+                            JSON.parse(
+                                localStorage.getItem(
+                                    "bestie-site-photos"
+                                ) || "[]"
+                            );
+
+
+                        photos.push(
+                            e.target.result
+                        );
+
+
+                        localStorage.setItem(
+                            "bestie-site-photos",
+                            JSON.stringify(photos)
+                        );
+
+
+                        displayPhoto(
+                            e.target.result
+                        );
+
+                    };
+
+
+                reader.readAsDataURL(
+                    files[i]
+                );
+
+            }
+
+        }
+    );
+
+
+/* DISPLAY PHOTO */
+
+function displayPhoto(src) {
+
+    const gallery =
+        document.getElementById(
+            "gallery"
+        );
+
+
+    const image =
+        document.createElement(
+            "img"
+        );
+
+
+    image.src = src;
+
+
+    gallery.appendChild(
+        image
+    );
+
+}
+
+
+/* LOAD PHOTOS */
+
+function loadPhotos() {
+
+    const photos =
+        JSON.parse(
+            localStorage.getItem(
+                "bestie-site-photos"
+            ) || "[]"
+        );
+
+
+    photos.forEach(function(photo) {
+
+        displayPhoto(photo);
+
+    });
+
+}
+
+</script>
+
+
+</body>
+</html>
